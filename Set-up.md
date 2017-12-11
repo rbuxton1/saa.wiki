@@ -7,9 +7,14 @@
 2. `$ sudo mkdir /var/run/mysqld; sudo chown mysql /var/run/mysqld` This will create some directories necessary for the evil we are about to do to the server.
 3. `$ sudo mysqld_safe --skip-grant-tables&` This starts the SQL service without loading the tables regarding permissions. Note that here the terminal kind of froze for me, so I had to hit enter. It popped me right back out to the command line. I don't know what that was about and I don't really mind because everything seems to be working fine.
 4. `$ sudo mysql --user=root mysql` Now we log in as root. You'll notice that the prompt will change to `mysql>`
-5. `mysql> update user set authentication_string=PASSWORD('new-password') where user='root';
+5. `mysql> update user set authentication_string=PASSWORD('new-password') where user='root';` and then `
 flush privileges;` This will reset the password for root with what ever is inside that `PASSWORD('')` bit. Note that we are using 5.7 on our set up, for older versions check the link.
 6. `mysql> exit` To get us out of the MySQL service
 7. `$ sudo service mysql restart`
   
 And now we enjoy! I log in through PHPMyAdmin because I'm a sucker for the GUI but that's up to personal preference. Next we have to configure users and all that jazz. We should probably use this root account to create an administrator and application account which we then delegate some permissions to and then lock it, but for the sake of time and such I neglect that. I recommend it though.
+
+## Configuring the database
+Stub
+## Configuring Apache and pulling the code
+Stub
