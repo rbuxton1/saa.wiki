@@ -14,7 +14,10 @@ flush privileges;` This will reset the password for root with what ever is insid
   
 And now we enjoy! I log in through PHPMyAdmin because I'm a sucker for the GUI but that's up to personal preference. Next we have to configure users and all that jazz. We should probably use this root account to create an administrator and application account which we then delegate some permissions to and then lock it, but for the sake of time and such I neglect that. I recommend it though.
 
-## Configuring the database
-Stub
+## Configuring the database (users and tables)
+  So we want ideally want two users (you can only use `saaUser` if you'd want) for the SAA setup, and three tables on our database.  
+  Tables are fun right? Well regardless of the amusement one is able to gleam from them, we have to make three to get this thing up and running. We need `user`, `pendingArt`, and `liveArt`.  
+  In terms of users we first want `saaUser` which is the user that the PHP uses which only has `INSERT`, `REMOVE`, and `SELECT` permissions on `pendingArt`, `liveArt`, and `user`.  
+  Now we want `saaAdmin`.
 ## Configuring Apache and pulling the code
 Stub
