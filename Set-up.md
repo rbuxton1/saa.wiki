@@ -1,7 +1,7 @@
 # Basic requirements
  SAA has been designed to run on a Ubuntu based Linux distro though others can be used but specific commands and info will not be specified here. This tutorial is based off the idea that you already have a Ubuntu server up and running with sudo permissions and you're connected to the shell somehow. 
 ## Step 1 configuring the server
- SAA requires MySQL, PHP, and Apache2. Since Im lazy, I found that running `sudo apt-get install phpmyadmin` will catch and install all the required programs, but will require you to go a little mid-evil on MySQL, as you'll quickly realize that there's no password for the root account on the MySQL server (or at least none that I could find).
+ SAA requires MySQL, PHP, and Apache2. Since Im lazy, I found that running `sudo apt-get install phpmyadmin` will catch and install all the required programs, but will require you to go a little mid-evil on MySQL, as you'll quickly realize that there's no password for the root account on the MySQL server (or at least none that I could find). **My second attempt with setting this up on a test box didn't go so well. PHPMyAdmin wasn't playing nice with MySQL so I ended up installing MySQL separately, that seemed to work**
  My technique comes from [this post about how to reset the root password on MySQL](https://askubuntu.com/questions/766900/mysql-doesnt-ask-for-root-password-when-installing/766908#766908). Essentially youre going to want to run the following commands to get this to work:
 1. `$ sudo service mysql stop` This will stop the SQL service so that we can restart it in a horribly insecure state.
 2. `$ sudo mkdir /var/run/mysqld; sudo chown mysql /var/run/mysqld` This will create some directories necessary for the evil we are about to do to the server.
