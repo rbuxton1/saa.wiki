@@ -4,13 +4,13 @@
 ## approve.php
  This file is the page that admins are sent to to allow/deny art from hitting the live database. This page includes the session, so to be able to get to it you have to be logged in and the database needs to have a `1` in the `admin` column for that user.
 
-![user table](https://lh3.googleusercontent.com/CBoinw4YemThmX-RUHjCPXKR6LnS5LMeArn-CQbnErzzCtFCe2UYU7sHtyMaT6GLF-BeZkeIaxzv4HQV1-CT=w1441-h678)
+![user table](https://lh6.googleusercontent.com/scq28ofvjXp6NGSrwhXdqUUnP9tXVKeTHAY6yAP5QEze_ZedzY91VOoRFw8Z98AlUlrAdyp-It7ivhcuCGqD=w1441-h678)
 
  The rating is a numeric value, positive will result in it going to the live database with that rating and negative removes it from the database along with deleting the file from the disk.
 ## config.php
  This file mostly just deals with the database and creating a connection that all the subsequent files can call on. It also includes a `$version` variable, thats just so that on the front page and in footers we can make it look cool. By far `$db` is the most important part of this file.
 ## dashboard.php
-![dashboard](https://lh3.googleusercontent.com/5YOfSkCKlmpqb-qbG_wAhiC4u46iVqkx-fvyUpRSi5NKmtk-ymrJnd3uymAu9LysYQaJAfZo5NSaldPEvVmK=w1441-h678-rw)
+![dashboard](https://lh3.googleusercontent.com/nO5y_qmK3XAUeJ5WuYSMga_rgE7sTFkk6NFbr1C5X_cLaFDxwjA4E6-Rwygp-K2Sc9PXjM4h6fvGvM1ERrUR=w1441-h678-rw)
 
  This file does a lot of work and probably deserves its own page. 
  When the page is first loads the code at the top. This just gets us basic stuff about the user and will redirect them if they haven't logged in yet. It also pulls the database to check if this user is an admin, which is key for showing them the link to the admin page.
